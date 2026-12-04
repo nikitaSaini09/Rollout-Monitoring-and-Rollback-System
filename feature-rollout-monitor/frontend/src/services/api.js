@@ -1,0 +1,18 @@
+import axios from 'axios';
+const api = axios.create({ baseURL: import.meta.env.VITE_API_URL || 'http://localhost:8000/api', timeout: 10000 });
+export const getDashboard=()=>api.get('/dashboard').then(r=>r.data);
+export const getFlags=()=>api.get('/flags').then(r=>r.data);
+export const createFlag=(data)=>api.post('/flags',data).then(r=>r.data);
+export const updateFlag=(id,data)=>api.patch(`/flags/${id}`,data).then(r=>r.data);
+export const toggleFlag=(id)=>api.post(`/flags/${id}/toggle`).then(r=>r.data);
+export const deleteFlag=(id)=>api.delete(`/flags/${id}`).then(r=>r.data);
+export const getMetrics=()=>api.get('/metrics/summary').then(r=>r.data);
+export const getTimeseries=()=>api.get('/metrics/timeseries?minutes=60').then(r=>r.data);
+export const getBaselines=()=>api.get('/baselines').then(r=>r.data);
+export const getComparison=()=>api.get('/baselines/compare').then(r=>r.data);
+export const computeBaselines=()=>api.post('/baselines/compute').then(r=>r.data);
+export const getAnomalies=()=>api.get('/anomalies').then(r=>r.data);
+export const detectAnomalies=()=>api.post('/anomalies/detect').then(r=>r.data);
+export const getImpact=()=>api.get('/impact').then(r=>r.data);
+export const rollback=(id)=>api.post(`/flags/${id}/rollback`).then(r=>r.data);
+export default api;
